@@ -1,0 +1,121 @@
+[gd_scene load_steps=12 format=3 uid="uid://1lo1bj87r44r"]
+
+[ext_resource type="PackedScene" uid="uid://bl4rs75llyym7" path="res://scenes/player.tscn" id="1_w2twt"]
+[ext_resource type="Script" uid="uid://dxqb0li113c4k" path="res://scripts/main_scene.gd" id="2_7ykc4"]
+[ext_resource type="Texture2D" uid="uid://mqrccug87ohx" path="res://HandrawnAssets/PureSnow.png" id="4_gubc5"]
+[ext_resource type="Texture2D" uid="uid://dh1qbho6ased1" path="res://HandrawnAssets/PureSky.png" id="4_pu3yx"]
+[ext_resource type="Texture2D" uid="uid://b6kjlc82lp5o5" path="res://HandrawnAssets/PureClouds.png" id="5_rt2n2"]
+
+[sub_resource type="Curve" id="Curve_gubc5"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.43939394, 0.9325843), 0.0, 0.0, 0, 0, Vector2(0.719697, 0.7865169), 0.0, 0.0, 0, 0, Vector2(0.84090906, 0.44943827), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveTexture" id="CurveTexture_gubc5"]
+curve = SubResource("Curve_gubc5")
+
+[sub_resource type="Gradient" id="Gradient_c16ls"]
+offsets = PackedFloat32Array(0.5, 0.754717)
+colors = PackedColorArray(1, 1, 1, 0.30588236, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rt2n2"]
+gradient = SubResource("Gradient_c16ls")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c1pb6"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(550, 1, 1)
+gravity = Vector3(45, 98, 0)
+scale_max = 4.0
+color_ramp = SubResource("GradientTexture1D_rt2n2")
+alpha_curve = SubResource("CurveTexture_gubc5")
+turbulence_enabled = true
+turbulence_noise_speed_random = 0.0
+turbulence_influence_min = 0.020000001
+turbulence_influence_max = 0.080000006
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c16ls"]
+size = Vector2(3000, 64)
+
+[node name="Main scene" instance=ExtResource("1_w2twt")]
+script = ExtResource("2_7ykc4")
+
+[node name="Parallax2D" type="Parallax2D" parent="." index="0"]
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Parallax2D" index="0"]
+z_index = 10
+position = Vector2(0, 22)
+amount = 200
+lifetime = 10.0
+preprocess = 30.0
+process_material = SubResource("ParticleProcessMaterial_c1pb6")
+
+[node name="Background" type="Sprite2D" parent="Parallax2D" index="1"]
+position = Vector2(960, 491.50003)
+scale = Vector2(0.5, 0.4625772)
+texture = ExtResource("4_pu3yx")
+
+[node name="Player" parent="." index="1"]
+position = Vector2(0, 320)
+
+[node name="Borders" type="StaticBody2D" parent="." index="2"]
+
+[node name="Floor2" type="Sprite2D" parent="Borders" index="0"]
+position = Vector2(197, 431)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_gubc5")
+
+[node name="Ceiling" type="Sprite2D" parent="Borders" index="1"]
+position = Vector2(197, 454)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_rt2n2")
+
+[node name="Ceilling" type="CollisionShape2D" parent="Borders" index="2"]
+position = Vector2(0, 32)
+shape = SubResource("RectangleShape2D_c16ls")
+
+[node name="Floor" type="CollisionShape2D" parent="Borders" index="3"]
+position = Vector2(0, 973)
+shape = SubResource("RectangleShape2D_c16ls")
+
+[node name="UI" type="CanvasLayer" parent="." index="3"]
+
+[node name="ScoreLabel" type="Label" parent="UI" index="0"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 137.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "0"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="UI" index="1"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100000.0
+offset_right = 100000.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Welcome to Santa's Journey!
+Press Space to Start Jumpin!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." index="4"]
+color = Color(0.48036677, 0.5178066, 0.6662465, 1)
+
+[node name="Parallax2D2" type="Parallax2D" parent="." index="5"]
+repeat_size = Vector2(1152, 0)
+repeat_times = 3
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Parallax2D2" index="0"]
+z_index = 10
+position = Vector2(0, 22)
+amount = 200
+lifetime = 10.0
+preprocess = 30.0
+process_material = SubResource("ParticleProcessMaterial_c1pb6")

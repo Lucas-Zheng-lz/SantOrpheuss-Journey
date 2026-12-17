@@ -1,0 +1,76 @@
+[gd_scene load_steps=10 format=3 uid="uid://bl4rs75llyym7"]
+
+[ext_resource type="Script" uid="uid://d2sximvxi866k" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://12xp54hxqsoa" path="res://HandrawnAssets/Orpheus Normal.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://baiwon4uowbv5" path="res://HandrawnAssets/Orph Menu 1.png" id="3_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://cyt2g01a4xm85" path="res://HandrawnAssets/Orph Menu 2.png" id="4_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://bgpfu5jh8seml" path="res://HandrawnAssets/Orph Menu 3.png" id="5_fjrip"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_smehm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_g2els")
+}],
+"loop": true,
+"name": &"Normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_qlg0r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tuyoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_fjrip")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tuyoq")
+}],
+"loop": true,
+"name": &"Start",
+"speed": 7.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dqkch"]
+radius = 53.0
+height = 106.0
+
+[sub_resource type="Gradient" id="Gradient_qlg0r"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tuyoq"]
+gradient = SubResource("Gradient_qlg0r")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+motion_mode = 1
+script = ExtResource("1_g2els")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player"]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_smehm")
+animation = &"Start"
+frame_progress = 0.35734794
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(1, -3)
+shape = SubResource("CapsuleShape2D_dqkch")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(2.5, 2.5)
+limit_top = 0
+limit_bottom = 1080
+
+[node name="PointLight2D" type="PointLight2D" parent="Player"]
+energy = 0.0
+texture = SubResource("GradientTexture2D_tuyoq")
+texture_scale = 3.43
