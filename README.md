@@ -1,4 +1,4 @@
-#  Escape HackClub Advent
+#  SantOrpheu's Journey
 
 ## What Is It
 
